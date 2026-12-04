@@ -1,0 +1,28 @@
+name = "weather-notifier"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "weather.131133.xyz/*", zone_name = "131133.xyz" }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "weather-notifier-db"
+database_id = "354c57e8-8ede-43e9-a0fd-5cc6b06808c2"
+migrations_dir = "migrations"
+
+# 如果你的 Cloudflare 账号释放了 1 个免费 Cron 槽位（免费版每账号最多 5 个），
+# 取消下方 [triggers] 注释并重新执行 npx wrangler deploy 即可完全脱机定时运行：
+# [triggers]
+# crons = ["*/5 * * * *"]
+
+[vars]
+WATCH_LOOKAHEAD_HOURS = "3"
+ALERT_COOLDOWN_MINUTES = "180"
+QUIET_HOURS = "23:30-05:50"
+ENABLE_MINUTELY = "1"

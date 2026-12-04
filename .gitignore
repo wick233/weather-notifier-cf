@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+cron.log
+.dev.vars
